@@ -172,6 +172,20 @@ class KeenableClient:
         return {'url': url, 'title': 'A', 'content': 'body'}
 
 
+class AIMLAPIClient:
+    async def search(self, query: str, *, max_results: int) -> list[dict[str, object]]:
+        REQUESTS['aimlapi.search'] += 1
+        return [{'url': 'https://a.dev', 'title': 'A', 'snippet': 'excerpt'}]
+
+    async def fetch(self, url: str) -> dict[str, object]:
+        REQUESTS['aimlapi.fetch'] += 1
+        return {'url': url, 'title': 'A', 'content': 'body'}
+
+    async def screenshot(self, url: str, *, full_page: bool) -> dict[str, object]:
+        REQUESTS['aimlapi.screenshot'] += 1
+        return {'screenshot': 'https://media.example/a.png'}
+
+
 AWS_CLI_COUNT_VARIABLE = 'HARNESS_AWS_CLI_COUNT'
 """The environment variable naming the file the `aws` stand-in appends a line to per run, when it is set."""
 

@@ -41,6 +41,7 @@ from pydantic_ai.models.test import TestModel
 from pydantic_ai.tools import ToolDefinition
 from pydantic_ai_harness import (
     Advisor,
+    AIMLAPISearch,
     AnnounceCurrentTime,
     AnnounceWorkingDirectory,
     ApprovalReviewer,
@@ -139,6 +140,7 @@ from ..capability_cases import (
 )
 from ..function_model_prefix import COMPACTION_REWRITES_HISTORY
 from ._counting_clients import (
+    AIMLAPIClient,
     ExaAgentRuns,
     ExaClient,
     KeenableClient,
@@ -1453,6 +1455,30 @@ CASES: dict[str, CapabilityCase] = {
                 dbos=('capability__keenable_search.web_search', 'capability__keenable_search.get_page'),
                 temporal=('toolset__keenable_search__call_tool',) * 2,
                 requests=('keenable.search', 'keenable.fetch'),
+            ),
+        ),
+    ),
+    'AIMLAPISearch': CapabilityCase(
+        Narrows(
+            'one AI/ML API search configuration per id; two that differ need their own ids and PrefixTools',
+            lambda cls: (cls(), cls(num_results=3)),
+        ),
+        env={'AIMLAPI_API_KEY': 'test-key'},
+        calls=Calls(
+            (
+                ('web_search', {'query': 'q'}),
+                ('get_page', {'url': 'https://a.dev'}),
+                ('screenshot', {'url': 'https://a.dev'}),
+            ),
+            lambda _: AIMLAPISearch(client=AIMLAPIClient()),
+            durable_steps=DurableSteps(
+                dbos=(
+                    'capability__aimlapi_search.web_search',
+                    'capability__aimlapi_search.get_page',
+                    'capability__aimlapi_search.screenshot',
+                ),
+                temporal=('toolset__aimlapi_search__call_tool',) * 3,
+                requests=('aimlapi.search', 'aimlapi.fetch', 'aimlapi.screenshot'),
             ),
         ),
     ),
