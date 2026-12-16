@@ -18,12 +18,21 @@ AI/ML API tools instead.
 pip install pydantic-ai-aimlapi
 ```
 
+The package depends on `pydantic-ai-slim` only. Install the extra for the model provider you use as well,
+for example `openai` for the example below:
+
+```bash
+pip install pydantic-ai-aimlapi "pydantic-ai-slim[openai]"
+```
+
 ## Setup
 
-Create a key at <https://aimlapi.com/app/keys> and export it:
+Create a key at <https://aimlapi.com/app/keys> and export it, together with the key for your model
+provider (`OPENAI_API_KEY` for the example below):
 
 ```bash
 export AIMLAPI_API_KEY=...
+export OPENAI_API_KEY=...
 ```
 
 ```python
@@ -63,5 +72,7 @@ WebSearch(native=False, local=aimlapi_web_search_tool())
 ## Development
 
 ```bash
-pytest
+uv run pytest
 ```
+
+`uv run` installs the package together with the `dev` dependency group (`pytest`, `anyio`, `coverage`).
