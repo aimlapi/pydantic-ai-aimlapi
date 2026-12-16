@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling<1.32"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydantic-ai-aimlapi"
+version = "0.1.0"
+description = "AI/ML API web search and page fetching for Pydantic AI's WebSearch and WebFetch capabilities"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "AI/ML API", email = "support@aimlapi.com" }]
+keywords = ["pydantic-ai", "aimlapi", "web-search", "agents"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Framework :: Pydantic",
+    "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+    "pydantic-ai-slim>=2.59.0",
+    "httpx2>=2.7",
+    "typing-extensions>=4.12",
+]
+
+[project.urls]
+Homepage = "https://aimlapi.com"
+Documentation = "https://tools.aimlapi.com/docs"
+Repository = "https://github.com/aimlapi/pydantic-ai-aimlapi"
+
+[dependency-groups]
+dev = ["pytest>=8", "anyio>=4.7", "coverage>=7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pydantic_ai_aimlapi"]
+
+[tool.pytest.ini_options]
+anyio_mode = "auto"
+pythonpath = ["src"]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+extend-select = ["Q", "RUF100", "C90", "UP", "I", "D"]
+flake8-quotes = { inline-quotes = "single", multiline-quotes = "double" }
+isort = { combine-as-imports = true }
+pydocstyle = { convention = "google" }
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+reportUnnecessaryIsInstance = false
+include = ["src", "tests"]
+extraPaths = ["src"]
